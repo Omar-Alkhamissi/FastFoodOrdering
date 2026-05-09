@@ -31,10 +31,10 @@ export default {
     })
 
     const loadTables = async () => {
-      // replace ##### with the port number your ASP.Net core server is using
+      // Use the local API server port for this environment.
       let url = 'https://localhost:7193/api/Data'
       try {
-        state.status = 'resetting exercise tables ...'
+        state.status = 'resetting menu tables ...'
         let response = await fetch(`${url}`)
         state.status = await response.json()
       } catch (err) {

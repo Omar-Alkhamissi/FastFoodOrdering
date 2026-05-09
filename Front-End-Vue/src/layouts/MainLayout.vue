@@ -55,7 +55,7 @@
       <q-toolbar>
         <q-toolbar-title>
           <div class="text-subtitle2">
-            Best viewed on mobile device — Omar Alkhamissi &copy;{{ new Date().getFullYear() }}
+            Fast Food Ordering &copy;{{ new Date().getFullYear() }}
           </div>
         </q-toolbar-title>
       </q-toolbar>

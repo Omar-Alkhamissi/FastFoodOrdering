@@ -25,7 +25,7 @@ export default {
   setup() {
     let state = reactive({
       status: '',
-      address: 'N5Y 5R6', // Default to college postal code
+      address: 'N5Y 5R6', // Default London postal code
       latlon: '',
     })
 

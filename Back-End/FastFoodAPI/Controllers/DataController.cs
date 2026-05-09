@@ -1,6 +1,7 @@
 ﻿using FastFoodAPI.DAL;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -13,15 +14,21 @@ namespace FastFoodAPI.Controllers
     public class DataController : ControllerBase
     {
         private readonly AppDbContext? _ctx;
+        private readonly string _menuDataUrl;
 
-        public DataController(AppDbContext context) // injected here
+        public DataController(AppDbContext context, IConfiguration configuration) // injected here
         {
             _ctx = context;
+            _menuDataUrl = configuration["MenuData:Url"] ?? string.Empty;
         }
 
-        private static async Task<string> GetMenuItemJsonFromWebAsync()
+        private static async Task<string> GetMenuItemJsonFromWebAsync(string url)
         {
-            const string url = "https://raw.githubusercontent.com/elauersen/info3067/master/mcdonalds.json";
+            if (string.IsNullOrWhiteSpace(url))
+            {
+                throw new InvalidOperationException("MenuData:Url is not configured.");
+            }
+
             using var httpClient = new HttpClient();
             var response = await httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
@@ -32,7 +39,7 @@ namespace FastFoodAPI.Controllers
         [HttpGet]
         public async Task<ActionResult<string>> Index()
         {
-            var json = await GetMenuItemJsonFromWebAsync();
+            var json = await GetMenuItemJsonFromWebAsync(_menuDataUrl);
             var util = new DataUtility(_ctx!);
             string payload;
             try

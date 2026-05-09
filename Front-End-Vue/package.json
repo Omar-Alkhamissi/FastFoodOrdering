@@ -1,9 +1,9 @@
 {
-  "name": "vueexcercises",
+  "name": "fast-food-ordering",
   "version": "0.0.1",
-  "description": "A Quasar Project",
-  "productName": "Vue",
-  "author": "Oalkhamissi <owael323323@gmail.com>",
+  "description": "Fast food ordering frontend",
+  "productName": "Fast Food Ordering",
+  "author": "",
   "private": true,
   "type": "module",
   "scripts": {

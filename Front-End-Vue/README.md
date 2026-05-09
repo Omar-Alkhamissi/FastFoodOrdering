@@ -1,43 +1,23 @@
-# Vue
+# Fast Food Ordering Frontend
 
-A Quasar Project
+This is the Quasar/Vue frontend for the FastFoodOrdering application. It provides category browsing, store lookup utilities, tray management, authentication screens, and order history views.
 
-## Install the dependencies
+## Getting Started
 
 ```bash
-yarn
-# or
 npm install
+npm run dev
 ```
 
-### Start the app in development mode (hot-code reloading, error reporting, etc.)
+Build for production:
 
 ```bash
-quasar dev
+npm run build
 ```
 
-### Lint the files
+## Useful Scripts
 
-```bash
-yarn lint
-# or
-npm run lint
-```
-
-### Format the files
-
-```bash
-yarn format
-# or
-npm run format
-```
-
-### Build the app for production
-
-```bash
-quasar build
-```
-
-### Customize the configuration
-
-See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-webpack/quasar-config-js).
+- `npm run dev`: start the Quasar development server
+- `npm run build`: create a production build
+- `npm run lint`: run ESLint
+- `npm run format`: format source files

@@ -58,13 +58,13 @@ const routes = [
         name: 'logout',
         component: () => import('pages/LogoutPage.vue'),
       },
-      // Maps route - Map Exercises
+      // Map route
       {
         path: '/maps',
         name: 'maps',
         component: () => import('pages/MapEx3Page.vue'),
       },
-      // Store Locator - Main Lab Component
+      // Store Locator
       {
         path: '/storelocator',
         name: 'storelocator',
